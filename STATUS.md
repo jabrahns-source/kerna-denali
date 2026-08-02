@@ -1,21 +1,22 @@
-# kerna-denali — Status
+# STATUS — Kerna-Denali Substrate
 
-This repository is a **historical / conceptual root** for the Kerna-Denali Substrate idea.
+**Even The Odds Foundry / Kerna-Ledger**
 
-## Canonical locations (do not implement new logic here)
+## Current State (2026-08-02 Health Audit)
 
-| Concern | Canonical Repo |
-|---------|----------------|
-| Formal proofs & deterministic gates | [Q-Reg](https://github.com/jabrahns-source/Q-Reg) (`formal/`) |
-| Architecture whitepaper | [denali-whitepaper](https://github.com/jabrahns-source/denali-whitepaper) |
-| VCI / VERA integration | [kerna-ledger-vci](https://github.com/jabrahns-source/kerna-ledger-vci) |
-| Production receipt engine | [vera-enterprise-engine](https://github.com/jabrahns-source/vera-enterprise-engine) |
-| Live demo | [GridPulse](https://github.com/jabrahns-source/GridPulse) |
+- Deterministic, verifiable compute node concept for eliminating stochastic drift and anchoring immutable AI governance.
+- Processes auditable execution receipts; synthesizes symbolic rigor with real-time carbon-aware data integration.
+- This repository is the high-level substrate description and status surface.
+- **Executable engines live in sibling repos**:
+  - Q-Reg (gate logic + formal Idris proofs + Python/Rust runtime)
+  - vera-enterprise-engine (production receipt ledger)
+  - kerna-ledger-vci / phi-boundary-commitments (protocol & commitment layers)
 
-## Intent
+## Next Concrete Work
+1. Align any remaining Denali gate references with Q-Reg/formal/GateLogic.idr.
+2. Emit sample execution receipts that validate against VERA packet schema.
+3. Keep this STATUS.md as the single source of truth for substrate readiness.
 
-Kerna-Denali Substrate = deterministic, verifiable compute node that eliminates stochastic drift and anchors immutable AI governance receipts, with carbon-aware data integration.
+No placeholders. No stochastic components. Zero drift.
 
-All executable and formally verified work has been moved or re-implemented in the repos above. This repo remains as citation / historical surface.
-
-— Even The Odds Foundry continuous health automation, 2026-07-31
+Jacarri Sanders — Even The Odds Foundry

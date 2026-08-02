@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check core files present
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f STATUS.md
+          echo "kerna-denali substrate files present"
+      - name: Lint markdown (basic)
+        run: |
+          if command -v markdownlint >/dev/null; then markdownlint *.md; else echo "markdownlint not installed; skip"; fi
