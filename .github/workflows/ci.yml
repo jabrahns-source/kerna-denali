@@ -11,12 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Check core files present
         run: |
           test -f README.md
           test -f LICENSE
           test -f STATUS.md
+          test -f src/denali_receipt.py
+          test -f tests/test_denali_receipt.py
           echo "kerna-denali substrate files present"
-      - name: Lint markdown (basic)
+      - name: Run deterministic receipt tests
         run: |
-          if command -v markdownlint >/dev/null; then markdownlint *.md; else echo "markdownlint not installed; skip"; fi
+          python tests/test_denali_receipt.py
+      - name: Demo receipt processing
+        run: |
+          python src/denali_receipt.py
