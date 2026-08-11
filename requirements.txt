@@ -1,0 +1,2 @@
+# No external runtime deps for core processor.
+# Optional: cryptography for real Ed25519 later.
